@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Solutions — ForgeCore Labs</title>
+  <meta name="description" content="Custom solutions from ForgeCore Labs: real-time neural rendering in the browser, a reusable wgpu simulator, and an open-source Babylon.js path tracer.">
+  <link rel="canonical" href="https://forgecore-labs.github.io/solutions.html">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">ForgeCore Labs</a>
+    <nav>
+      <a href="solutions.html" aria-current="page">Solutions</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/ForgeCore-Labs" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="page wide">
+    <h1>Custom Solutions</h1>
+
+    <article class="product">
+      <img src="assets/solution_web.gif" alt="Browser digital twin of a conveyor and tote, with a raw view beside an AI-blended neural render">
+      <div>
+        <h2>Neural Rendering on the Web — Real-Time Digital Twins in the Browser</h2>
+        <p>This project runs a real-time neural rendering digital twin in the browser, with no backend and no server inference.</p>
+        <p>It is for teams that need a live visual twin on the web, including robotics, simulation, and digital-twin workflows.</p>
+        <p>The model is trained offline on Blender synthetic data, then deployed with Babylon.js and WebGPU. Instead of trying to remove every bias in synthetic data, the pipeline designs that bias: define a visual target first, then train toward richer lighting, shadows, and material detail.</p>
+        <p>The potential is a practical way to close the domain gap on the client. A factory or warehouse twin can stay interactive in the browser, while the network adds the look of real lighting without a heavy server render farm.</p>
+        <p><a class="btn" href="https://www.youtube.com/watch?v=Y5mASFEu2AQ" target="_blank" rel="noopener">Watch demo</a></p>
+        <dl class="faq">
+          <dt>What does this neural rendering demo do?</dt>
+          <dd>It runs a real-time digital twin in the browser and uses a trained network to enrich lighting and material detail.</dd>
+          <dt>Who is it for?</dt>
+          <dd>Teams building web digital twins for simulation, robotics, or industrial visualization.</dd>
+          <dt>Where does it run?</dt>
+          <dd>In the browser with Babylon.js and WebGPU. No backend inference server is required.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="product">
+      <img src="assets/wgpu_template.jpg" alt="wgpu engine template collage showing architecture notes, PBR tests, and later simulation scenes">
+      <div>
+        <h2>wgpu template</h2>
+        <p>The wgpu template is a reusable Rust and WebGPU engine that started as a clean rendering foundation and is now being pushed toward simulation and robot-learning workflows.</p>
+        <p>It is for developers who need a controllable 3D runtime for digital twins, synthetic data, and later closed-loop model testing.</p>
+        <p>The template already covers scene loading, lighting, materials, and an editor-style UI. The next work is about potential, not just prettier frames:</p>
+        <p>1. LeRobot-format export, so recorded simulation runs can feed VLA and JEPA training pipelines. This path is in testing soon.</p>
+        <p>2. Open-source the dataset and binary build, so other developers can try the stack and send feedback.</p>
+        <p>3. An HTTP request interface, so a trained network can control the simulator and check its actions in real time.</p>
+        <p>After those pieces, a bonus goal is to inject image processing into the render buffer for more realistic visuals. Together, these steps can turn the template from a renderer into a training and validation loop: generate data, train a policy, then let that policy act back on the same simulator.</p>
+        <p>
+          <a class="btn" href="https://dev.to/jin_123456/building-a-reusable-webgpu-rust-engine-part-7-from-reusable-engine-template-to-real-project-2287" target="_blank" rel="noopener">Read dev docs</a>
+          <a class="btn btn-alt" href="https://www.youtube.com/watch?v=4UHmNw_gQec" target="_blank" rel="noopener">Watch update</a>
+        </p>
+        <dl class="faq">
+          <dt>What is the wgpu template?</dt>
+          <dd>It is a reusable Rust and WebGPU engine template that is being extended into a simulator for digital twins and robot training.</dd>
+          <dt>What is the next potential?</dt>
+          <dd>LeRobot export for VLA and JEPA training, an open-source dataset and binary, and an HTTP interface so trained networks can control the simulator.</dd>
+          <dt>Who is it for?</dt>
+          <dd>Engineers working on simulation, synthetic data, and embodied AI pipelines.</dd>
+        </dl>
+      </div>
+    </article>
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/4UHmNw_gQec" title="wgpu-sim update demo" loading="lazy" allowfullscreen></iframe>
+    </div>
+
+    <article class="product">
+      <img src="assets/babylonjs.png" alt="babylon-pathtracer demo with a Rubik's cube, metal and glass spheres, and live denoiser controls">
+      <div>
+        <h2>FC-babylon-pathtracer</h2>
+        <p>FC-babylon-pathtracer is an open-source progressive path tracer built for Babylon.js.</p>
+        <p>It is for Babylon.js developers who want higher viewport quality without leaving the interactive editor loop.</p>
+        <p>The core focus is interactive viewport quality: a zero-readback GPU a-trous denoiser reads first-hit AOVs for albedo, normals, and depth, then cleans noise quickly without killing performance.</p>
+        <p>Highlights: GPU A-Trous denoising with edge-aware filtering, Web Worker BVH construction with SAH quality, live material parameter updates without shader recompilation, and support for PBR materials, standard materials, and environment maps.</p>
+        <p>Quick start, before the official npm publish:</p>
+        <pre class="code">npm install @babylonjs/core
+npm install /path/to/babylon-pathtracer</pre>
+        <p>
+          <a class="btn" href="https://www.youtube.com/watch?v=uWOsIV93Hr0" target="_blank" rel="noopener">Watch demo</a>
+          <a class="btn btn-alt" href="https://github.com/ForgeCore-Labs/FC-babylon-pathtracer" target="_blank" rel="noopener">GitHub</a>
+        </p>
+        <dl class="faq">
+          <dt>What does FC-babylon-pathtracer do?</dt>
+          <dd>It path-traces a Babylon.js scene progressively and denoises the viewport with a GPU a-trous filter.</dd>
+          <dt>Who is it for?</dt>
+          <dd>Babylon.js developers who need interactive path-traced previews with PBR materials and environment maps.</dd>
+          <dt>Is it open source?</dt>
+          <dd>Yes. The source is on GitHub at ForgeCore-Labs/FC-babylon-pathtracer.</dd>
+        </dl>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <a href="contact.html">Contact</a>
+  </footer>
+</body>
+</html>
